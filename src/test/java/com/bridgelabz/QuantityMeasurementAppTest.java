@@ -3,45 +3,62 @@ package com.bridgelabz;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.bridgelabz.QuantityMeasurementApp.Feet;
+class QuantityMeasurementAppTest {
 
-public class QuantityMeasurementAppTest {
+    // ---------------- FEET TESTS ----------------
 
     @Test
-    void givenTwoFeetValues_whenSameValue_shouldReturnTrue() {
-        Feet first = new Feet(1.0);
-        Feet second = new Feet(1.0);
+    void givenSameFeetValue_whenCompared_shouldReturnTrue() {
+        QuantityMeasurementApp.Feet feet1 = new QuantityMeasurementApp.Feet(1.0);
+        QuantityMeasurementApp.Feet feet2 = new QuantityMeasurementApp.Feet(1.0);
 
-        assertTrue(first.equals(second));
+        assertTrue(feet1.equals(feet2));
     }
 
     @Test
-    void givenTwoFeetValues_whenDifferentValue_shouldReturnFalse() {
-        Feet first = new Feet(1.0);
-        Feet second = new Feet(2.0);
+    void givenDifferentFeetValue_whenCompared_shouldReturnFalse() {
+        QuantityMeasurementApp.Feet feet1 = new QuantityMeasurementApp.Feet(1.0);
+        QuantityMeasurementApp.Feet feet2 = new QuantityMeasurementApp.Feet(2.0);
 
-        assertFalse(first.equals(second));
+        assertFalse(feet1.equals(feet2));
+    }
+
+    // ---------------- INCHES TESTS ----------------
+
+    @Test
+    void givenSameInchesValue_whenCompared_shouldReturnTrue() {
+        QuantityMeasurementApp.Inches inch1 = new QuantityMeasurementApp.Inches(1.0);
+        QuantityMeasurementApp.Inches inch2 = new QuantityMeasurementApp.Inches(1.0);
+
+        assertTrue(inch1.equals(inch2));
     }
 
     @Test
-    void givenFeetValue_whenComparedWithNull_shouldReturnFalse() {
-        Feet feet = new Feet(1.0);
+    void givenDifferentInchesValue_whenCompared_shouldReturnFalse() {
+        QuantityMeasurementApp.Inches inch1 = new QuantityMeasurementApp.Inches(1.0);
+        QuantityMeasurementApp.Inches inch2 = new QuantityMeasurementApp.Inches(2.0);
 
-        assertFalse(feet.equals(null));
+        assertFalse(inch1.equals(inch2));
     }
 
     @Test
-    void givenFeetValue_whenComparedWithDifferentClass_shouldReturnFalse() {
-        Feet feet = new Feet(1.0);
-        String value = "1.0";
+    void givenNullInches_whenCompared_shouldReturnFalse() {
+        QuantityMeasurementApp.Inches inch = new QuantityMeasurementApp.Inches(1.0);
 
-        assertFalse(feet.equals(value));
+        assertFalse(inch.equals(null));
     }
 
     @Test
-    void givenSameFeetReference_whenCompared_shouldReturnTrue() {
-        Feet feet = new Feet(1.0);
+    void givenDifferentTypeInches_whenCompared_shouldReturnFalse() {
+        QuantityMeasurementApp.Inches inch = new QuantityMeasurementApp.Inches(1.0);
 
-        assertTrue(feet.equals(feet));
+        assertFalse(inch.equals("1.0"));
+    }
+
+    @Test
+    void givenSameReferenceInches_whenCompared_shouldReturnTrue() {
+        QuantityMeasurementApp.Inches inch = new QuantityMeasurementApp.Inches(1.0);
+
+        assertTrue(inch.equals(inch));
     }
 }
