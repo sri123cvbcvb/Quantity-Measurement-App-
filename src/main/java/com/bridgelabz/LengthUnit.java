@@ -1,9 +1,10 @@
 package com.bridgelabz;
 
-public enum LengthUnit implements IMeasurable {
+public enum LengthUnit implements IMeasurable, ArithmeticCapable {
 
+    // Base unit = FEET
     FEET(1.0),
-    INCH(1.0 / 12.0),
+    INCHES(1.0 / 12.0),
     YARDS(3.0),
     CENTIMETERS(1.0 / 30.48);
 
@@ -30,6 +31,6 @@ public enum LengthUnit implements IMeasurable {
 
     @Override
     public String getUnitName() {
-        return name();
+        return this.name();
     }
 }

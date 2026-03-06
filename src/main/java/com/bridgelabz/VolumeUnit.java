@@ -1,15 +1,21 @@
 package com.bridgelabz;
 
-public enum VolumeUnit implements IMeasurable {
+/**
+ * Enum representing Volume Units.
+ * Base Unit: LITRE
+ */
+public enum VolumeUnit implements IMeasurable, ArithmeticCapable {
 
-    LITRE(1.0),
-    MILLILITRE(0.001),
-    GALLON(3.78541);
+    LITRE(1.0, "Litre"),
+    MILLILITRE(0.001, "Millilitre"),
+    GALLON(3.78541, "Gallon");
 
     private final double conversionFactor;
+    private final String unitName;
 
-    VolumeUnit(double conversionFactor) {
+    VolumeUnit(double conversionFactor, String unitName) {
         this.conversionFactor = conversionFactor;
+        this.unitName = unitName;
     }
 
     @Override
@@ -29,6 +35,6 @@ public enum VolumeUnit implements IMeasurable {
 
     @Override
     public String getUnitName() {
-        return name();
+        return unitName;
     }
 }
