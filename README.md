@@ -110,7 +110,6 @@ mvn spring-boot:run
 🌐 Access
 API: http://localhost:8080/api/quantity
 H2 Console: http://localhost:8080/h2-console
-
 📌 Conclusion
 This project demonstrates:
 
